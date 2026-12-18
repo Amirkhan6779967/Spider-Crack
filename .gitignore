@@ -1,0 +1,5 @@
+private/
+*.sqlite*
+.env*
+*.tar.gz
+*.bundle
