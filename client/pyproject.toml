@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "spider-crack"
+version = "1.2.0"
+description = "Public metadata and isolated classroom simulation CLI"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1", "cryptography>=43,<47", "dnspython>=2.6,<3"]
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+[project.scripts]
+spider-crack = "spider_crack.cli:entrypoint"
+[tool.setuptools.packages.find]
+include = ["spider_crack*"]

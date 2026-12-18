@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+spider-crack-public.json
+identity.json
+config.json
+last_status.json
+
+cloudflare.json
+.env
+.env.*
