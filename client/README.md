@@ -2,26 +2,13 @@
 
 CLI for public web metadata and a synchronized mathematical classroom exercise. No attack traffic, no firewall exemptions, no remote host shutdown. The server changes only its own isolated `/lab/demo` response to HTTP 503.
 
-## Установка в Kali Linux
+## Установка и работа с учебным стендом
 
-Содержимое этой папки (`github`) можно разместить в отдельном GitHub-репозитории. Не публикуйте папку `hosting`, базы данных, конфигурацию с ключами или файлы из `~/.config/spider-crack`.
-
-```sh
-sudo apt update
-sudo apt install git python3 python3-venv
-# Если папка уже скачана из архива, клонировать репозиторий не нужно.
-git clone https://github.com/Amirkhan6779967/Spider-Crack.git
-cd Spider-Crack/client
-bash install.sh
-export PATH="$HOME/.local/bin:$PATH"
-spider-crack -h
-```
-
-Python 3.11+ required. The installer creates a staged, user-owned virtual environment and atomically switches the CLI symlink after checks. Do not run it with sudo. Previous environments remain available for manual rollback. `bash uninstall.sh` removes the program but preserves the identity and configuration. Review any repository updates yourself before running `bash update.sh`.
+[Пошаговая инструкция для Kali Linux](../README.md) включает установку одной командой, регистрацию, запуск, остановку, обновление и решение частых проблем. Для стенда BuhDLC сервер уже развёрнут. Список ниже описывает дополнительные возможности клиента.
 
 ## Подключение к серверу
 
-1. Разверните сервер из папки `hosting`, используя её README. Согласуйте имя учебной цели с владельцем. Оно служит только меткой, не сетевым адресом для симуляции.
+1. Для учебного стенда используйте адрес из примера ниже. Преподаватель должен зарегистрировать ваш публичный ключ.
 2. Настройте адрес управляющего API. Для локального испытания используйте `http://127.0.0.1:8000`, для удалённого — HTTPS с действующим TLS-сертификатом.
 3. Создайте публичный файл идентификатора и передайте его администратору по доверенному каналу.
 
@@ -64,15 +51,7 @@ spider-crack -A example.com -vv -oA report
 
 ## Учебная симуляция
 
-После того как владелец активирует упражнение, откройте отдельные терминалы и используйте команды, например:
-
-```sh
-spider-crack -dH buhdlc.fun -vv
-spider-crack -dT buhdlc.fun -vv
-spider-crack -dU buhdlc.fun -vv
-spider-crack -dL buhdlc.fun -vv
-spider-crack -dM buhdlc.fun -vv
-```
+На стенде BuhDLC успешный запуск HTTP-симуляции включает общедоступное учебное уведомление на главной странице на пять минут. Согласуйте время с преподавателем. Подробности о двух таймерах приведены в [инструкции по запуску](../README.md#start).
 
 Flags `-dH`, `-dS`, `-dT`, `-dU`, `-dL`, `-dM`, `-dA` are **labels for mathematical simulations**, not attack methods. The server computes 100 virtual requests/s per contributing session, up to 5 sessions / 500 virtual requests/s. More sessions wait on standby. The threshold is 120,000. Five sessions active from the start reach it in 240 seconds. The separate demo page returns actual HTTP 503 for five minutes. No existing site, process, network interface or firewall is changed.
 
